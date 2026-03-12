@@ -1,0 +1,1448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nikhil Thorat Associates — Civil Engineer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --concrete:   #c8bfb0;
+      --concrete-dark: #9e9080;
+      --charcoal:   #1c1c1e;
+      --charcoal2:  #2c2c2e;
+      --charcoal3:  #3a3a3c;
+      --gold:       #c9a84c;
+      --gold-light: #e8c97a;
+      --white:      #f8f6f3;
+      --muted:      #888;
+      --border:     rgba(200,191,176,0.2);
+      --text:       #f0ece6;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--charcoal);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* TEXTURE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='%231c1c1e'/%3E%3Crect x='0' y='0' width='1' height='1' fill='%23222222' opacity='0.5'/%3E%3Crect x='2' y='2' width='1' height='1' fill='%23222222' opacity='0.5'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 999;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 6%;
+      transition: all 0.4s;
+    }
+
+    nav.scrolled {
+      background: rgba(28,28,30,0.96);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 6%;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo span { color: var(--gold); }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    nav a {
+      color: rgba(240,236,230,0.7);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.3s;
+    }
+
+    nav a:hover { color: var(--white); }
+    nav a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: var(--gold) !important;
+      color: var(--charcoal) !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 4px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta::after { display: none; }
+    .nav-cta:hover { background: var(--gold-light) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 6%;
+      position: relative;
+      overflow: hidden;
+      gap: 3rem;
+    }
+
+    /* geometric grid background */
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(200,191,176,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(200,191,176,0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      z-index: 0;
+    }
+
+    #hero::after {
+      content: '';
+      position: absolute;
+      top: -200px; right: -200px;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+      z-index: 0;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 2;
+      padding-top: 5rem;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.2s ease forwards;
+    }
+
+    .hero-tag::before {
+      content: '';
+      width: 20px; height: 1px;
+      background: var(--gold);
+    }
+
+    h1.hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5.5vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--white);
+      opacity: 0;
+      animation: fadeUp 0.8s 0.35s ease forwards;
+    }
+
+    h1.hero-title .line2 {
+      color: var(--gold);
+      display: block;
+    }
+
+    .hero-sub {
+      margin-top: 1.5rem;
+      font-size: 1rem;
+      color: rgba(200,191,176,0.75);
+      line-height: 1.8;
+      max-width: 480px;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.5s ease forwards;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2.5rem;
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.65s ease forwards;
+    }
+
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .hero-stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+      margin-top: 0.3rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 0.8s 0.8s ease forwards;
+    }
+
+    .btn-primary {
+      padding: 0.9rem 2rem;
+      background: var(--gold);
+      color: var(--charcoal);
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(201,168,76,0.3);
+    }
+
+    .btn-outline {
+      padding: 0.9rem 2rem;
+      background: transparent;
+      color: var(--white);
+      border: 1px solid rgba(200,191,176,0.4);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* HERO RIGHT — Blueprint Visual */
+    .hero-right {
+      position: relative;
+      z-index: 2;
+      padding-top: 5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .blueprint-card {
+      width: 100%;
+      max-width: 460px;
+      aspect-ratio: 1;
+      position: relative;
+    }
+
+    .bp-main {
+      width: 100%;
+      height: 100%;
+      background: var(--charcoal2);
+      border: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Blueprint grid lines */
+    .bp-main::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(201,168,76,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.06) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+
+    .bp-building {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    .bp-floor {
+      width: 200px;
+      height: 28px;
+      border: 1.5px solid rgba(201,168,76,0.5);
+      background: rgba(201,168,76,0.05);
+      position: relative;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      transition: border-color 0.3s;
+    }
+
+    .bp-floor:hover { border-color: var(--gold); background: rgba(201,168,76,0.1); }
+
+    .bp-window {
+      width: 16px; height: 14px;
+      border: 1px solid rgba(201,168,76,0.5);
+      background: rgba(201,168,76,0.08);
+    }
+
+    .bp-ground {
+      width: 240px;
+      height: 12px;
+      background: rgba(201,168,76,0.3);
+      border: 1.5px solid var(--gold);
+    }
+
+    .bp-door {
+      width: 30px; height: 40px;
+      border: 1.5px solid rgba(201,168,76,0.5);
+      border-bottom: none;
+      position: absolute;
+      bottom: 0;
+      background: rgba(201,168,76,0.05);
+    }
+
+    .bp-roof {
+      width: 0;
+      height: 0;
+      border-left: 110px solid transparent;
+      border-right: 110px solid transparent;
+      border-bottom: 60px solid rgba(201,168,76,0.15);
+      position: relative;
+    }
+
+    .bp-roof::after {
+      content: '';
+      position: absolute;
+      left: -106px;
+      top: 4px;
+      width: 0;
+      height: 0;
+      border-left: 106px solid transparent;
+      border-right: 106px solid transparent;
+      border-bottom: 56px solid var(--charcoal2);
+    }
+
+    .bp-roof-line {
+      position: absolute;
+      bottom: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 212px;
+      height: 1px;
+    }
+
+    .bp-label {
+      position: absolute;
+      font-size: 0.55rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      opacity: 0.7;
+    }
+
+    .bp-label.top    { top: 8px; right: 8px; }
+    .bp-label.bottom { bottom: 8px; left: 8px; }
+
+    /* floating cards */
+    .float-card {
+      position: absolute;
+      background: var(--charcoal2);
+      border: 1px solid var(--border);
+      padding: 0.8rem 1.1rem;
+      font-size: 0.78rem;
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .float-card.c1 { top: -20px; left: -30px; animation-delay: 1.2s; }
+    .float-card.c2 { bottom: -20px; right: -30px; animation-delay: 1.5s; }
+
+    .float-card-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .float-card-label { color: var(--muted); font-size: 0.7rem; margin-top: 0.2rem; }
+
+    /* scroll line */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--muted);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .scroll-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+
+    /* ── SECTIONS ── */
+    section { position: relative; z-index: 1; }
+
+    .section-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 7rem 6%;
+    }
+
+    .section-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+
+    .section-tag::before {
+      content: '';
+      width: 24px; height: 1px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .section-sub {
+      color: rgba(200,191,176,0.65);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      max-width: 550px;
+    }
+
+    /* ── ABOUT ── */
+    #about { background: var(--charcoal2); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+    }
+
+    .about-main-box {
+      width: 100%;
+      aspect-ratio: 4/5;
+      background: var(--charcoal3);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-main-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(201,168,76,0.05) 0%, transparent 60%);
+    }
+
+    .about-accent {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      width: 120px; height: 120px;
+      background: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .about-accent-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      line-height: 1;
+    }
+
+    .about-accent-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: center;
+      margin-top: 0.2rem;
+    }
+
+    .about-content { }
+
+    .about-content p {
+      color: rgba(200,191,176,0.7);
+      line-height: 1.9;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-content p strong { color: var(--concrete); }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .highlight-item {
+      border-left: 2px solid var(--gold);
+      padding: 0.5rem 0 0.5rem 1rem;
+    }
+
+    .highlight-item h4 {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.2rem;
+    }
+
+    .highlight-item p {
+      font-size: 0.9rem;
+      color: var(--white) !important;
+      font-weight: 500;
+      margin: 0 !important;
+      line-height: 1.4 !important;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--charcoal); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5px;
+      margin-top: 4rem;
+      background: var(--border);
+    }
+
+    .service-card {
+      background: var(--charcoal);
+      padding: 2.5rem;
+      transition: background 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.4s;
+    }
+
+    .service-card:hover { background: var(--charcoal2); }
+    .service-card:hover::before { width: 100%; }
+
+    .service-icon {
+      width: 52px; height: 52px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+      transition: border-color 0.3s, background 0.3s;
+    }
+
+    .service-card:hover .service-icon {
+      border-color: var(--gold);
+      background: rgba(201,168,76,0.08);
+    }
+
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.8rem;
+    }
+
+    .service-card p {
+      color: rgba(200,191,176,0.6);
+      font-size: 0.85rem;
+      line-height: 1.8;
+    }
+
+    .service-num {
+      position: absolute;
+      top: 1.5rem; right: 1.8rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 700;
+      color: rgba(201,168,76,0.06);
+      line-height: 1;
+    }
+
+    /* ── PROJECTS ── */
+    #projects { background: var(--charcoal2); }
+
+    .projects-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--charcoal);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: all 0.35s;
+      position: relative;
+    }
+
+    .project-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .project-visual {
+      width: 100%;
+      height: 200px;
+      background: var(--charcoal3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-visual::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+
+    .project-category {
+      position: absolute;
+      top: 12px; left: 12px;
+      background: var(--gold);
+      color: var(--charcoal);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.7rem;
+    }
+
+    .project-body { padding: 1.5rem; }
+
+    .project-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-body p {
+      color: rgba(200,191,176,0.6);
+      font-size: 0.82rem;
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .project-meta {
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    .project-meta span {
+      font-size: 0.75rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .project-meta span i { color: var(--gold); font-size: 0.7rem; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--charcoal); }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info-items {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+    }
+
+    .contact-icon {
+      width: 46px; height: 46px;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      font-size: 1rem;
+      min-width: 46px;
+      transition: all 0.3s;
+    }
+
+    .contact-item:hover .contact-icon {
+      background: var(--gold);
+      color: var(--charcoal);
+      border-color: var(--gold);
+    }
+
+    .contact-item h4 {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.3rem;
+    }
+
+    .contact-item p, .contact-item a {
+      color: var(--white);
+      font-size: 0.92rem;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .contact-item a:hover { color: var(--gold); }
+
+    /* CONTACT FORM */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .form-group label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--charcoal2);
+      border: 1px solid var(--border);
+      color: var(--white);
+      padding: 0.85rem 1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.25s;
+      resize: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--gold); }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(200,191,176,0.3); }
+
+    .form-group select option { background: var(--charcoal2); }
+
+    .form-submit {
+      padding: 1rem 2rem;
+      background: var(--gold);
+      color: var(--charcoal);
+      border: none;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+    }
+
+    .form-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(201,168,76,0.25);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111113;
+      border-top: 1px solid var(--border);
+      padding: 2rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .footer-logo span { color: var(--gold); }
+
+    footer p {
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    footer p span { color: var(--gold); }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.78rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── DIVIDER ── */
+    .gold-line {
+      width: 50px; height: 2px;
+      background: var(--gold);
+      margin: 1.2rem 0 2rem;
+    }
+
+    /* ── WHATSAPP ── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 2rem; right: 2rem;
+      width: 54px; height: 54px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: white;
+      text-decoration: none;
+      z-index: 99;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: all 0.3s;
+    }
+
+    .whatsapp-float:hover { transform: scale(1.1); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; padding-top: 6rem; }
+      .hero-right { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+      nav ul { display: none; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Nikhil Thorat <span>Associates</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="tel:+919970783359" class="nav-cta">Call Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Civil Engineer & Architect</div>
+    <h1 class="hero-title">
+      Building Dreams
+      <span class="line2">Into Reality.</span>
+    </h1>
+    <p class="hero-sub">
+      With <strong style="color:var(--concrete)">12 years of expertise</strong> in Building Construction & Architecture, we deliver structures that stand the test of time — from concept to completion.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">12+</div>
+        <div class="hero-stat-label">Years Experience</div>
+      </div>
+      <div style="width:1px; background:var(--border)"></div>
+      <div>
+        <div class="hero-stat-num">150+</div>
+        <div class="hero-stat-label">Projects Done</div>
+      </div>
+      <div style="width:1px; background:var(--border)"></div>
+      <div>
+        <div class="hero-stat-num">100%</div>
+        <div class="hero-stat-label">Client Satisfaction</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary"><i class="fas fa-hard-hat"></i> Start a Project</a>
+      <a href="#projects" class="btn-outline"><i class="fas fa-building"></i> View Projects</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="blueprint-card">
+      <div class="bp-main">
+        <div class="bp-label top">PLAN VIEW — NTA/2025</div>
+        <div class="bp-label bottom">ICHALKARANJI, MH</div>
+        <div class="bp-building">
+          <div class="bp-roof"></div>
+          <div class="bp-floor" style="width:200px"><div class="bp-window"></div><div class="bp-window"></div><div class="bp-window"></div></div>
+          <div class="bp-floor" style="width:200px"><div class="bp-window"></div><div class="bp-window"></div><div class="bp-window"></div></div>
+          <div class="bp-floor" style="width:200px"><div class="bp-window"></div><div class="bp-window"></div><div class="bp-window"></div></div>
+          <div class="bp-floor" style="width:200px; position:relative">
+            <div class="bp-window"></div>
+            <div class="bp-door"></div>
+            <div class="bp-window"></div>
+          </div>
+          <div class="bp-ground"></div>
+        </div>
+      </div>
+      <div class="float-card c1">
+        <div class="float-card-num">12+</div>
+        <div class="float-card-label">Years of Experience</div>
+      </div>
+      <div class="float-card c2">
+        <div class="float-card-num">150+</div>
+        <div class="float-card-label">Projects Completed</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-line"></div>
+    scroll
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-wrap">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-main-box">🏗️</div>
+        <div class="about-accent">
+          <div class="about-accent-num">12+</div>
+          <div class="about-accent-label">Years of<br/>Excellence</div>
+        </div>
+      </div>
+      <div class="about-content reveal">
+        <div class="section-tag">About Us</div>
+        <h2 class="section-title">Nikhil Thorat<br/>Associates</h2>
+        <div class="gold-line"></div>
+        <p>
+          <strong>Nikhil Thorat Associates</strong> is a leading civil engineering and architectural firm based in Ichalkaranji, Maharashtra. With over 12 years of experience, we have built a reputation for delivering exceptional quality in every project we undertake.
+        </p>
+        <p>
+          Our expertise spans residential buildings, commercial complexes, and architectural design. We combine innovative design thinking with solid engineering principles to create structures that are both beautiful and enduring.
+        </p>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <h4>Specialization</h4>
+            <p>Building Construction & Architecture</p>
+          </div>
+          <div class="highlight-item">
+            <h4>Location</h4>
+            <p>Ichalkaranji, Maharashtra</p>
+          </div>
+          <div class="highlight-item">
+            <h4>Experience</h4>
+            <p>12+ Years in Industry</p>
+          </div>
+          <div class="highlight-item">
+            <h4>Contact</h4>
+            <p>+91 9970783359</p>
+          </div>
+        </div>
+        <div style="margin-top:2rem;">
+          <a href="#contact" class="btn-primary"><i class="fas fa-envelope"></i> Get In Touch</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-wrap">
+    <div class="reveal" style="text-align:center; max-width:600px; margin:0 auto;">
+      <div class="section-tag" style="justify-content:center;">What We Do</div>
+      <h2 class="section-title">Our Services</h2>
+      <div class="gold-line" style="margin:1.2rem auto 0;"></div>
+    </div>
+    <div class="services-grid reveal">
+      <div class="service-card">
+        <div class="service-num">01</div>
+        <div class="service-icon">🏠</div>
+        <h3>Residential Construction</h3>
+        <p>From bungalows to multi-storey apartments, we design and construct homes that reflect your vision with quality craftsmanship and on-time delivery.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">02</div>
+        <div class="service-icon">🏢</div>
+        <h3>Commercial Buildings</h3>
+        <p>Office complexes, shops, and commercial spaces built to the highest standards of structural integrity and modern aesthetics.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">03</div>
+        <div class="service-icon">📐</div>
+        <h3>Architectural Design</h3>
+        <p>Creative and functional architectural plans tailored to your needs — 2D drawings, 3D visualizations, and complete design packages.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">04</div>
+        <div class="service-icon">🔍</div>
+        <h3>Structural Consulting</h3>
+        <p>Expert structural analysis, soil testing, and consulting services to ensure your project is built on a solid and safe foundation.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">05</div>
+        <div class="service-icon">🔄</div>
+        <h3>Renovation & Interiors</h3>
+        <p>Transform existing spaces with our renovation and interior design services — modernizing old structures with new life and purpose.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-num">06</div>
+        <div class="service-icon">📋</div>
+        <h3>Project Management</h3>
+        <p>End-to-end project management from planning and permits to execution and handover — keeping your project on time and on budget.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="projects-header reveal">
+      <div>
+        <div class="section-tag">Our Work</div>
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="gold-line"></div>
+      </div>
+      <p class="section-sub" style="max-width:360px;">A selection of our finest work across Ichalkaranji and surrounding regions.</p>
+    </div>
+    <div class="projects-grid reveal">
+
+      <div class="project-card">
+        <div class="project-visual" style="padding:0; background:#000;">
+          <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=600&q=80" style="width:100%;height:100%;object-fit:cover;opacity:0.85;"/>
+          <div class="project-category">Residential</div>
+        </div>
+        <div class="project-body">
+          <h3>Luxury Villa — Ichalkaranji</h3>
+          <p>A 4BHK luxury villa with modern architecture, spacious interiors, and premium finishing. Completed in 14 months.</p>
+          <div class="project-meta">
+            <span><i class="fas fa-map-marker-alt"></i> Ichalkaranji</span>
+            <span><i class="fas fa-calendar"></i> 2023</span>
+            <span><i class="fas fa-ruler-combined"></i> 3200 sq.ft</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual" style="padding:0; background:#000;">
+          <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" style="width:100%;height:100%;object-fit:cover;opacity:0.85;"/>
+          <div class="project-category">Commercial</div>
+        </div>
+        <div class="project-body">
+          <h3>Commercial Complex — Kolhapur Road</h3>
+          <p>A G+3 commercial building with 16 shops and 8 offices, designed for maximum utility and modern aesthetics.</p>
+          <div class="project-meta">
+            <span><i class="fas fa-map-marker-alt"></i> Kolhapur Rd</span>
+            <span><i class="fas fa-calendar"></i> 2022</span>
+            <span><i class="fas fa-ruler-combined"></i> 5800 sq.ft</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual" style="padding:0; background:#000;">
+          <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=600&q=80" style="width:100%;height:100%;object-fit:cover;opacity:0.85;"/>
+          <div class="project-category">Residential</div>
+        </div>
+        <div class="project-body">
+          <h3>Apartment Complex — Hatkanangale</h3>
+          <p>A 24-unit residential apartment with parking, garden, and all modern amenities. Delivered ahead of schedule.</p>
+          <div class="project-meta">
+            <span><i class="fas fa-map-marker-alt"></i> Hatkanangale</span>
+            <span><i class="fas fa-calendar"></i> 2024</span>
+            <span><i class="fas fa-ruler-combined"></i> 12000 sq.ft</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual" style="padding:0; background:#000;">
+          <img src="https://images.unsplash.com/photo-1554435493-93422e8d1a65?w=600&q=80" style="width:100%;height:100%;object-fit:cover;opacity:0.85;"/>
+          <div class="project-category">Commercial</div>
+        </div>
+        <div class="project-body">
+          <h3>Showroom Building — Sangli Road</h3>
+          <p>A modern showroom with glass facade, open floor plan, and structural steel design for a premium brand experience.</p>
+          <div class="project-meta">
+            <span><i class="fas fa-map-marker-alt"></i> Sangli Road</span>
+            <span><i class="fas fa-calendar"></i> 2023</span>
+            <span><i class="fas fa-ruler-combined"></i> 2400 sq.ft</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual" style="padding:0; background:#000;">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=600&q=80" style="width:100%;height:100%;object-fit:cover;opacity:0.85;"/>
+          <div class="project-category">Architecture</div>
+        </div>
+        <div class="project-body">
+          <h3>Row Houses — Jaysingpur</h3>
+          <p>12 row houses designed with consistent architecture, individual yards, and community spaces in a gated layout.</p>
+          <div class="project-meta">
+            <span><i class="fas fa-map-marker-alt"></i> Jaysingpur</span>
+            <span><i class="fas fa-calendar"></i> 2022</span>
+            <span><i class="fas fa-ruler-combined"></i> 8500 sq.ft</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-visual" style="padding:0; background:#000;">
+          <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80" style="width:100%;height:100%;object-fit:cover;opacity:0.85;"/>
+          <div class="project-category">Institutional</div>
+        </div>
+        <div class="project-body">
+          <h3>School Building — Ichalkaranji</h3>
+          <p>A two-storey school building with 18 classrooms, lab, library, and sports area. Built with earthquake-resistant design.</p>
+          <div class="project-meta">
+            <span><i class="fas fa-map-marker-alt"></i> Ichalkaranji</span>
+            <span><i class="fas fa-calendar"></i> 2021</span>
+            <span><i class="fas fa-ruler-combined"></i> 9200 sq.ft</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="section-title">Let's Build<br/>Something Great</h2>
+        <div class="gold-line"></div>
+        <p class="section-sub">Have a project in mind? We'd love to hear about it. Reach out to us for a free consultation.</p>
+        <div class="contact-info-items">
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <h4>Phone</h4>
+              <a href="tel:+919970783359">+91 9970783359</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <h4>WhatsApp</h4>
+              <a href="https://wa.me/919970783359" target="_blank">+91 9970783359</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <h4>Location</h4>
+              <p>Ichalkaranji, Maharashtra, India</p>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <h4>Working Hours</h4>
+              <p>Mon – Sat: 9AM – 7PM</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <form class="contact-form" onsubmit="sendMsg(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" id="c_name" placeholder="Full Name" required/>
+            </div>
+            <div class="form-group">
+              <label>Phone Number *</label>
+              <input type="tel" id="c_phone" placeholder="+91 XXXXX XXXXX" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="c_email" placeholder="your@email.com"/>
+          </div>
+          <div class="form-group">
+            <label>Project Type *</label>
+            <select id="c_type" required>
+              <option value="">Select Project Type</option>
+              <option>Residential Building</option>
+              <option>Commercial Building</option>
+              <option>Architectural Design</option>
+              <option>Renovation</option>
+              <option>Structural Consulting</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="4" id="c_msg" placeholder="Tell us about your project..."></textarea>
+          </div>
+          <button type="submit" class="form-submit">
+            <i class="fas fa-paper-plane"></i> Send Enquiry
+          </button>
+          <p id="form-status" style="margin-top:0.8rem; text-align:center; font-size:0.85rem;"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Nikhil Thorat <span>Associates</span></div>
+  <p>© 2025 <span>Nikhil Thorat Associates</span> · Ichalkaranji, Maharashtra</p>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a href="https://wa.me/919970783359" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+  /* NAV SCROLL */
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  /* REVEAL */
+  const revealObs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+  /* FORM */
+  function sendMsg(e) {
+    e.preventDefault();
+    const name  = document.getElementById('c_name').value;
+    const phone = document.getElementById('c_phone').value;
+    const email = document.getElementById('c_email').value;
+    const type  = document.getElementById('c_type').value;
+    const msg   = document.getElementById('c_msg').value;
+    const status = document.getElementById('form-status');
+
+    const wa = `*New Enquiry — Nikhil Thorat Associates*%0A%0A👤 Name: ${name}%0A📞 Phone: ${phone}%0A📧 Email: ${email || 'Not provided'}%0A🏗️ Project: ${type}%0A💬 Message: ${msg || 'No message'}`;
+    window.open(`https://wa.me/919970783359?text=${wa}`, '_blank');
+
+    status.style.color = '#c9a84c';
+    status.textContent = '✅ Enquiry sent via WhatsApp!';
+    e.target.reset();
+    setTimeout(() => status.textContent = '', 3000);
+  }
+
+  /* COUNTER ANIMATION */
+  function animateCounter(el, target, suffix) {
+    let count = 0;
+    const step = Math.ceil(target / 60);
+    const timer = setInterval(() => {
+      count += step;
+      if (count >= target) { count = target; clearInterval(timer); }
+      el.textContent = count + suffix;
+    }, 30);
+  }
+
+  const counterObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        document.querySelectorAll('.hero-stat-num').forEach(el => {
+          const txt = el.textContent;
+          const num = parseInt(txt);
+          const suffix = txt.replace(num.toString(), '');
+          animateCounter(el, num, suffix);
+        });
+        counterObs.disconnect();
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const heroStats = document.querySelector('.hero-stats');
+  if (heroStats) counterObs.observe(heroStats);
+</script>
+</body>
+</html>
